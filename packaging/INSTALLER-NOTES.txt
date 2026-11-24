@@ -1,0 +1,11 @@
+Codebase Compiler
+Built by Dave
+
+Setup installs the app for your Windows account. Administrator access is not required.
+
+A Start menu folder includes the app and its uninstaller. You can also add a desktop shortcut on the next screen.
+
+Your theme, text size, startup preferences, recent folders, and project profiles are saved separately in:
+%LOCALAPPDATA%\Codebase Compiler\User Data
+
+Run a newer installer to update. Your settings are kept during updates and uninstalling, so reinstalling can reuse them.

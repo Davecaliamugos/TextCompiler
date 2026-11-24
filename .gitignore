@@ -1,0 +1,33 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated builds and release uploads
+build/
+portable/
+installer/
+github/
+*.exe
+*.zip
+*.spec
+
+# Personal preferences and local secrets
+codebase-compiler.settings.json
+.codebase-compiler.settings.*.tmp
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
