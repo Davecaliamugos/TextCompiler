@@ -4,5 +4,6 @@
 *.svg text eol=lf
 *.iss text eol=crlf
 *.vbs text eol=crlf
+.githooks/* text eol=lf
 *.png binary
 *.ico binary

@@ -2,6 +2,18 @@
 
 [Back to README](../README.md)
 
+## Source privacy
+
+Keep this repository private. Public downloads and documentation belong only in `Davecaliamugos/Compiler-Downloads`, with their own Git history. See [Publishing](PUBLISHING.md) and the repository policy in `AGENTS.md`.
+
+The local pre-push guard verifies GitHub reports `Davecaliamugos/TextCompiler` as private and blocks a push if verification fails. To enable it in a fresh source checkout:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+Do not disable the guard to push source publicly. GitHub privacy settings must also remain private.
+
 ## Run and test
 
 Use Python 3.10 or later with Tkinter. App runtime dependencies are all in the standard library; Git is optional for ignore-rule handling.

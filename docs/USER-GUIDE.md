@@ -8,7 +8,7 @@ Codebase Compiler combines the readable source files in a project into one `.txt
 
 ### Windows installer
 
-1. Download **Windows installer** from the README or the [latest release](https://github.com/Davecaliamugos/Compiler/releases/latest).
+1. Download **Windows installer** from the README or the [latest release](https://github.com/Davecaliamugos/Compiler-Downloads/releases/latest).
 2. Run `Codebase-Compiler-Setup.exe` and choose an installation folder, or use the default.
 3. Leave **Create a desktop shortcut** selected if you want one.
 4. Finish setup and open **Codebase Compiler** from the Start menu or desktop.
@@ -146,7 +146,7 @@ Run the command for the edition you downloaded and compare its hash to the match
 | A recent project will not open | Reconnect its drive or browse to an available folder. |
 | A file is non-UTF-8 | Convert it to UTF-8 before exporting. UTF-16 and other encodings are skipped. |
 
-For an unresolved problem, [open an issue](https://github.com/Davecaliamugos/Compiler/issues) with the app version, Windows version, steps, and relevant error text. Remove private paths, source code, and credentials before posting.
+For an unresolved problem, [open an issue](https://github.com/Davecaliamugos/Compiler-Downloads/issues) with the app version, Windows version, steps, and relevant error text. Remove private paths, source code, and credentials before posting.
 
 ## Keyboard shortcuts
 

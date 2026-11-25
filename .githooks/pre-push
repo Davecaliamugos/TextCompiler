@@ -1,0 +1,3 @@
+#!/bin/sh
+# Never push this app source unless GitHub confirms its destination is private.
+exec python -B scripts/check_private_remote.py "$1" "$2"

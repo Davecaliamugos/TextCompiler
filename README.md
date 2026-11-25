@@ -2,14 +2,16 @@
 
 # Codebase Compiler
 
+> **Private development repository.** Keep this repository and its Git history private. Public app downloads and documentation belong in [Compiler-Downloads](https://github.com/Davecaliamugos/Compiler-Downloads). Never upload a source archive to the public repository.
+
 Turn a project folder into one readable text file. Choose what to exclude, review the file list, and export code from multiple languages without running the project.
 
 **Built by [Dave](https://github.com/Davecaliamugos) · Windows 10 / 11 · 64-bit**
 
-[![Download Windows installer](docs/assets/download-installer.svg)](https://github.com/Davecaliamugos/Compiler/releases/latest/download/Codebase-Compiler-Setup.exe)
-[![Download portable ZIP](docs/assets/download-portable.svg)](https://github.com/Davecaliamugos/Compiler/releases/latest/download/Codebase-Compiler-Portable.zip)
+[![Download Windows installer](docs/assets/download-installer.svg)](https://github.com/Davecaliamugos/Compiler-Downloads/releases/latest/download/Codebase-Compiler-Setup.exe)
+[![Download portable ZIP](docs/assets/download-portable.svg)](https://github.com/Davecaliamugos/Compiler-Downloads/releases/latest/download/Codebase-Compiler-Portable.zip)
 
-[User guide](docs/USER-GUIDE.md) · [All releases](https://github.com/Davecaliamugos/Compiler/releases) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/Davecaliamugos/Compiler/issues)
+[User guide](docs/USER-GUIDE.md) · [All releases](https://github.com/Davecaliamugos/Compiler-Downloads/releases) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/Davecaliamugos/Compiler-Downloads/issues)
 
 ## Download
 
