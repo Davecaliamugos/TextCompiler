@@ -6,26 +6,32 @@ from tkinter import ttk
 
 
 LIGHT = {
-    "bg": "#ffffff", "surface": "#ffffff", "border": "#e4e7ec",
-    "text": "#101828", "muted": "#667085", "accent": "#2456a6",
-    "accent_hover": "#1b4384", "tint": "#eaf0fa", "sidebar": "#f6f7f9",
-    "sidebar_text": "#475467", "sidebar_selected": "#e7edf7",
-    "green": "#187353", "green_tint": "#e9f6ef", "error": "#b42318",
-    "input_border": "#d0d5dd", "hover": "#f2f4f7", "disabled_bg": "#f9fafb",
-    "disabled_text": "#98a2b3", "primary": "#2456a6", "primary_hover": "#1b4384",
-    "primary_disabled": "#d8e2f1", "primary_disabled_text": "#7b8da8",
-    "header": "#f8fafc", "scrollbar": "#d7dbea",
+    "bg": "#f5f5f7", "surface": "#ffffff", "border": "#e2e2e7",
+    "text": "#202024", "muted": "#63636e", "accent": "#275eae",
+    "accent_hover": "#194d99", "tint": "#e8eef8", "sidebar": "#ededf0",
+    "sidebar_text": "#575761", "sidebar_selected": "#dddde3",
+    "green": "#247451", "green_tint": "#e8f4ed", "error": "#af3439",
+    "input_border": "#d0d0d8", "hover": "#f0f0f4", "disabled_bg": "#f7f7f9",
+    "disabled_text": "#90909b", "primary": "#305faa", "primary_hover": "#244e91",
+    "primary_disabled": "#e0e5ee", "primary_disabled_text": "#7d8798",
+    "header": "#f8f8fa", "scrollbar": "#c9c9d1",
+    "editor": "#fefefe", "editor_line": "#f0f3f8", "gutter": "#777780",
+    "syntax_comment": "#73737c", "syntax_string": "#486f30", "syntax_keyword": "#783dad",
+    "syntax_number": "#8b5925", "syntax_function": "#226c85", "syntax_tag": "#a14b36", "syntax_attribute": "#506689",
 }
 DARK = {
-    "bg": "#171c26", "surface": "#171c26", "border": "#344054",
-    "text": "#f2f4f7", "muted": "#a5afbf", "accent": "#9dc2ff",
-    "accent_hover": "#bcd5ff", "tint": "#27364b", "sidebar": "#11161e",
-    "sidebar_text": "#b7c1d0", "sidebar_selected": "#223148",
-    "green": "#73d1aa", "green_tint": "#1b3830", "error": "#ffb4ab",
-    "input_border": "#526074", "hover": "#242c39", "disabled_bg": "#1e2530",
-    "disabled_text": "#8a96a8", "primary": "#315fa8", "primary_hover": "#284f8f",
-    "primary_disabled": "#253b5b", "primary_disabled_text": "#a8b8d1",
-    "header": "#1e2633", "scrollbar": "#4b596b",
+    "bg": "#111113", "surface": "#1c1c1f", "border": "#303034",
+    "text": "#f0f0f3", "muted": "#a4a4ae", "accent": "#9cbeff",
+    "accent_hover": "#c3d7ff", "tint": "#283349", "sidebar": "#19191c",
+    "sidebar_text": "#b2b2bc", "sidebar_selected": "#333338",
+    "green": "#80cbaa", "green_tint": "#20342b", "error": "#f3a7ac",
+    "input_border": "#44444d", "hover": "#29292f", "disabled_bg": "#222226",
+    "disabled_text": "#797983", "primary": "#3768b7", "primary_hover": "#4577c6",
+    "primary_disabled": "#2b3545", "primary_disabled_text": "#a1acbd",
+    "header": "#232327", "scrollbar": "#484850",
+    "editor": "#161619", "editor_line": "#22252d", "gutter": "#82828e",
+    "syntax_comment": "#92929f", "syntax_string": "#b5ca92", "syntax_keyword": "#c7a6e8",
+    "syntax_number": "#e0b989", "syntax_function": "#8dced5", "syntax_tag": "#dfa58e", "syntax_attribute": "#a2bde2",
 }
 COLORS = LIGHT.copy()
 
@@ -51,29 +57,35 @@ def configure_theme(root):
     style.configure("TFrame", background=c["bg"])
     style.configure("Card.TFrame", background=c["surface"])
     style.configure("TLabel", background=c["bg"], foreground=c["text"], font=font(14))
-    style.configure("TButton", font=font(14), padding=(14, 8), background=c["surface"], foreground=c["text"], borderwidth=1, bordercolor=c["input_border"], focusthickness=1, focuscolor=c["accent"])
+    style.configure("TButton", font=font(13), padding=(13, 7), background=c["surface"], foreground=c["text"], borderwidth=1, bordercolor=c["input_border"], lightcolor=c["input_border"], darkcolor=c["input_border"], relief="flat", focusthickness=1, focuscolor=c["accent"])
     style.map("TButton", background=[("active", c["hover"]), ("disabled", c["disabled_bg"])], foreground=[("disabled", c["disabled_text"])])
-    style.configure("Accent.TButton", background=c["primary"], foreground="white", bordercolor=c["primary"], font=font(14, True))
+    style.configure("Accent.TButton", background=c["primary"], foreground="white", bordercolor=c["primary"], lightcolor=c["primary"], darkcolor=c["primary"], font=font(13, True))
     style.map("Accent.TButton", background=[("disabled", c["primary_disabled"]), ("active", c["primary_hover"])], foreground=[("disabled", c["primary_disabled_text"]), ("!disabled", "white")])
     style.configure("Compact.TButton", font=font(13), padding=(10, 5))
-    style.configure("TEntry", padding=(11, 10), fieldbackground=c["surface"], foreground=c["text"], bordercolor=c["input_border"], lightcolor=c["input_border"], darkcolor=c["input_border"], insertcolor=c["text"])
+    style.configure("TEntry", padding=(11, 9), fieldbackground=c["header"], foreground=c["text"], bordercolor=c["input_border"], lightcolor=c["input_border"], darkcolor=c["input_border"], insertcolor=c["text"])
     style.map("TEntry", bordercolor=[("focus", c["accent"])], fieldbackground=[("disabled", c["disabled_bg"]), ("readonly", c["disabled_bg"])], foreground=[("disabled", c["muted"])])
     style.configure("TCombobox", padding=(10, 8), fieldbackground=c["surface"], background=c["surface"], foreground=c["text"], arrowcolor=c["sidebar_text"], bordercolor=c["input_border"], lightcolor=c["input_border"], darkcolor=c["input_border"])
     style.map("TCombobox", fieldbackground=[("readonly", c["surface"]), ("disabled", c["disabled_bg"])], foreground=[("disabled", c["disabled_text"]), ("readonly", c["text"])], selectbackground=[("readonly", c["surface"])], selectforeground=[("readonly", c["text"])], bordercolor=[("focus", c["accent"])])
+    style.configure("Preference.TCombobox", padding=(10, 6), bordercolor=c["surface"], lightcolor=c["surface"], darkcolor=c["surface"], arrowcolor=c["muted"])
+    style.map("Preference.TCombobox", bordercolor=[("focus", c["accent"]), ("!focus", c["surface"])])
     for name, value in (("font", font(14)), ("background", c["surface"]), ("foreground", c["text"]), ("selectBackground", c["tint"]), ("selectForeground", c["text"])):
         root.option_add(f"*TCombobox*Listbox.{name}", value)
     style.configure("TCheckbutton", background=c["surface"], foreground=c["text"], font=font(14), padding=4, indicatorbackground=c["surface"], indicatorforeground=c["accent"])
     style.map("TCheckbutton", background=[("active", c["surface"])], foreground=[("disabled", c["disabled_text"])])
-    style.configure("Treeview", rowheight=round(34 * scale), font=font(14), background=c["surface"], fieldbackground=c["surface"], foreground=c["text"], borderwidth=0)
-    style.configure("Treeview.Heading", font=font(13, True), padding=(10, 9), background=c["header"], foreground=c["sidebar_text"], relief="flat")
+    style.configure("Treeview", rowheight=round(36 * scale), font=font(13), background=c["surface"], fieldbackground=c["surface"], foreground=c["text"], borderwidth=0, bordercolor=c["surface"], lightcolor=c["surface"], darkcolor=c["surface"])
+    style.configure("Treeview.Heading", font=font(12), padding=(10, 9), background=c["header"], foreground=c["muted"], relief="flat")
     style.configure("Projects.Treeview", rowheight=round(42 * scale), font=font(14))
+    style.configure("Explorer.Treeview", rowheight=round(29 * scale), font=font(12))
+    style.layout("Explorer.Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
     style.map("Treeview", background=[("selected", c["tint"])], foreground=[("selected", c["text"])])
     style.configure("TNotebook", background=c["surface"], borderwidth=0, tabmargins=(0, 0, 0, 8))
     style.configure("TNotebook.Tab", font=font(14), padding=(16, 9), background=c["header"], foreground=c["muted"], borderwidth=0)
     style.map("TNotebook.Tab", background=[("selected", c["tint"])], foreground=[("selected", c["accent"])])
     style.configure("Horizontal.TProgressbar", background=c["primary"], troughcolor=c["tint"], borderwidth=0, lightcolor=c["primary"], darkcolor=c["primary"])
     for orientation in ("Vertical", "Horizontal"):
-        style.configure(f"{orientation}.TScrollbar", background=c["scrollbar"], troughcolor=c["surface"], arrowcolor=c["sidebar_text"], bordercolor=c["border"], borderwidth=0, arrowsize=12)
+        axis = "ns" if orientation == "Vertical" else "ew"
+        style.layout(f"{orientation}.TScrollbar", [(f"{orientation}.Scrollbar.trough", {"sticky": axis, "children": [(f"{orientation}.Scrollbar.thumb", {"expand": 1, "sticky": "nswe"})]})])
+        style.configure(f"{orientation}.TScrollbar", background=c["scrollbar"], troughcolor=c["bg"], bordercolor=c["bg"], lightcolor=c["scrollbar"], darkcolor=c["scrollbar"], borderwidth=0, arrowsize=8, width=8)
 
 
 class Appearance:
@@ -155,6 +167,9 @@ class Appearance:
             self._title_bar(widget)
         for child in widget.winfo_children():
             self._apply_widget(child)
+        refresh = getattr(widget, "refresh_appearance", None)
+        if refresh:
+            refresh(self.palette, self.scale)
 
     def _combobox_popup(self, widget):
         popup = str(widget) + ".popdown"

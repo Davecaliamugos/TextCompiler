@@ -96,6 +96,37 @@ class AppSettingsUiTests(unittest.TestCase):
         self.assertIn("private", app.folder_rules.active_rules())
         self.assertEqual(app.theme_choice.get(), "Dark")
 
+    def test_switches_and_navigation_survive_theme_scaling_and_busy_state(self):
+        app = self.open_app()
+        app.show_page(4)
+        callbacks = Mock()
+        app.root.report_callback_exception = callbacks
+        switch = app.startup_switches[0]
+        self.assertIsInstance(switch, tk.Checkbutton)
+        self.assertTrue(app.reopen_last_project.get())
+        switch.invoke()
+        self.assertFalse(app.reopen_last_project.get())
+        width = int(app.root.tk.call("image", "width", switch.cget("image")))
+        for theme in ("Dark", "Light", "Dark"):
+            app.theme_choice.set(theme)
+            app.text_size_choice.set("130%")
+            app.root.update_idletasks()
+            self.assertGreater(int(app.root.tk.call("image", "width", switch.cget("image"))), width)
+            self.assertFalse(app.reopen_last_project.get())
+            app.text_size_choice.set("100%")
+        app.set_busy(True)
+        switch.invoke()
+        self.assertFalse(app.reopen_last_project.get())
+        app.set_busy(False)
+        switch.invoke()
+        self.assertTrue(app.reopen_last_project.get())
+        app.show_page(1)
+        self.assertTrue(app.nav_buttons[1].selected)
+        self.assertFalse(app.settings_button.selected)
+        app.theme_choice.set("Light")
+        self.assertEqual(app.nav_buttons[1].button.cget("foreground"), LIGHT["text"])
+        callbacks.assert_not_called()
+
     def test_scoped_resets_preserve_other_projects_and_export_paths(self):
         first, second = self.directory / "first", self.directory / "second"
         first.mkdir()

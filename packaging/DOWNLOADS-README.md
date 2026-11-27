@@ -37,7 +37,7 @@ Read the [step-by-step user guide](USER-GUIDE.md) for installation, exclusion ex
 
 - **Mixed-language projects.** Combine readable UTF-8 source files, including files without extensions. Tested with a 502-file GUI export.
 - **Useful defaults.** Skip dependencies, generated files, `.txt` files, `package.json`, common lockfiles, binaries, and known sensitive files.
-- **Review before exporting.** See file paths, inclusion decisions, skip reasons, sizes, and estimated output size. The preview shows metadata rather than source contents.
+- **Review before exporting.** Search the explorer, check inclusion decisions and sizes, and read included files in a split code viewer with line numbers and syntax colors. Skipped content stays hidden.
 - **Per-project profiles.** Remember exclusions, custom rules, output preferences, Git ignore handling, and limits for each folder.
 - **Personal appearance.** System, Light, or Dark theme; three text sizes; startup preferences; and separate reset controls.
 - **Local processing.** Scan and export on your computer. The app does not upload your code.

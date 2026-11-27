@@ -1,4 +1,4 @@
-## Codebase Compiler 1.4.0
+## Codebase Compiler 1.5.0
 
 Built by Dave. Combine a codebase into one readable text file, with configurable exclusions, a file-list preview, and saved project profiles.
 
@@ -11,8 +11,9 @@ Both downloads target 64-bit Windows 10 / 11 and include Python. Git is optional
 
 ### In this release
 
-- Windows installer with settings and project profiles preserved across updates.
-- Searchable file-list preview with inclusion decisions and skip reasons.
+- Refined desktop design with layered charcoal and light themes, a compact sidebar, grouped settings, and native switch controls.
+- Split file preview with a searchable explorer, file-type icons, syntax colors, line numbers, and a read-only code viewer.
+- Content is rechecked before display; skipped and sensitive files stay hidden. Windows installer updates preserve settings and project profiles.
 - Per-project profiles and searchable recent projects.
 - System / Light / Dark themes, text sizing, startup preferences, and reset controls.
 
@@ -24,6 +25,6 @@ For portable updates, replace the old EXE in the same folder while keeping `code
 
 ### Checks
 
-29 automated tests passed, along with a bundled 502-file preview/export check and isolated install/update/uninstall verification. Download `SHA256SUMS.txt` to verify either asset. These builds are unsigned.
+The release checks cover exports, profiles, themes, switches, protected content reads, and the code viewer, together with a bundled 502-file preview/export check and isolated install/update/uninstall verification. Download `SHA256SUMS.txt` to verify either asset. These builds are unsigned.
 
 Automatic sensitive-file detection is best effort. Review exports before sharing.

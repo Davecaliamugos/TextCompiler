@@ -61,7 +61,7 @@ def main():
     for name in ("PYTHONHOME", "PYTHONPATH", "TCL_LIBRARY", "TK_LIBRARY"):
         isolated.pop(name, None)
     report.unlink(missing_ok=True)
-    result = subprocess.run([str(executable), "--self-test", str(report)], cwd=ROOT / "portable", env=isolated, timeout=60)
+    result = subprocess.run([str(executable), "--self-test", str(report)], cwd=ROOT / "portable", env=isolated, timeout=120)
     if not report.is_file():
         raise SystemExit(f"Packaged app did not produce a self-test report (exit {result.returncode}).")
     verification = json.loads(report.read_text(encoding="utf-8"))

@@ -2,5 +2,5 @@
 
 APP_NAME = "Codebase Compiler"
 AUTHOR = "Dave"
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 BUILDER_CREDIT = f"Built by {AUTHOR}"

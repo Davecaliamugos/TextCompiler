@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5.0
+
+### Desktop redesign
+
+- Layered charcoal and neutral light themes, subtle borders, rounded groups, and a compact sidebar with outline icons and shortcut hints.
+- Settings arranged as descriptive rows with right-aligned pickers and native keyboard-accessible switches.
+- A single export statistics group and slimmer scrollbars throughout the workspace.
+- Split file preview with a searchable explorer, file-type icons, read-only syntax-colored code, line numbers, and a resizable divider.
+- Included files are rechecked before content display; skipped files, links, binary data, and possible credentials stay hidden. Content reads and display sizes are bounded independently of export limits.
+- Appearance updates preserve project profiles, startup choices, and text scaling. Existing installed and portable preferences remain compatible.
+
 ## 1.4.0
 
 ### Windows installer

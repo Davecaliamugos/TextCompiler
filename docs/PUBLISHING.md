@@ -58,8 +58,8 @@ For the public repository, initialize a fresh history from the seven approved fi
 ## Publish a release
 
 1. Commit the seven approved public files to `Compiler-Downloads`.
-2. Open its Releases page and create a release tagged `v1.4.0` on that documentation commit.
-3. Use **Codebase Compiler 1.4.0** as the title and paste `github/RELEASE-NOTES.md` into the description.
+2. Open its Releases page and create a release tag matching the built version (for example, `v1.5.0`) on that documentation commit.
+3. Use **Codebase Compiler 1.5.0** as the title and paste `github/RELEASE-NOTES.md` into the description.
 4. In the separate **Attach binaries** area, upload all three files from `github/release-assets/`.
 5. Publish as a normal release and set it as latest.
 

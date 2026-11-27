@@ -1,9 +1,10 @@
-"""Grouped app preferences with immediate appearance changes and scoped resets."""
+"""Grouped preference rows with descriptive labels and right-aligned controls."""
 
 import tkinter as tk
 from tkinter import ttk
 
 from ui_components import COLORS as C, card, label
+from desktop_controls import Switch
 from scrollable_page import ScrollablePage
 
 
@@ -14,38 +15,68 @@ def build_settings(app, page):
     viewport.grid(row=0, column=0, sticky="nsew")
     body = viewport.content
     app.preference_combos = []
+    app.startup_switches = []
 
-    def section(row, title):
-        border, inner = card(body, padding=20)
-        border.grid(row=row, column=0, sticky="ew", pady=(0, 16))
-        inner.columnconfigure(0, weight=1)
-        label(inner, title, size=16, bold=True).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 16))
+    def section(index, title):
+        label(body, title, size=13, bold=True, color=C["muted"]).grid(row=index * 2, column=0, sticky="w", padx=3, pady=(2 if index == 0 else 18, 10))
+        border, inner = card(body, padding=18)
+        border.grid(row=index * 2 + 1, column=0, sticky="ew")
         return inner
 
+    def setting(group, index, title, description=None, variable=None):
+        if index:
+            tk.Frame(group, bg=C["border"], height=1).pack(fill="x", pady=15)
+        row = tk.Frame(group, bg=C["surface"])
+        row.pack(fill="x")
+        row.columnconfigure(0, weight=1)
+        copy = tk.Frame(row, bg=C["surface"])
+        copy.grid(row=0, column=0, sticky="ew", padx=(0, 18), pady=2)
+        name = label(copy, title, size=14, justify="left")
+        name.pack(anchor="w", fill="x")
+        detail = label(copy, description or "", textvariable=variable, size=12, color=C["muted"], justify="left", wraplength=360)
+        detail.pack(anchor="w", fill="x", pady=(5, 0))
+        def fit(event):
+            controls = [child for child in row.winfo_children() if child is not copy]
+            control_width = max((child.winfo_reqwidth() for child in controls), default=160)
+            width = max(140, event.width - control_width - 24)
+            name.configure(wraplength=width)
+            detail.configure(wraplength=width)
+        row.bind("<Configure>", fit)
+        return row
+
     appearance = section(0, "Appearance")
-    for row, (title, variable, values) in enumerate((("Theme", app.theme_choice, ("System", "Light", "Dark")), ("Text size", app.text_size_choice, ("100%", "115%", "130%"))), 1):
-        label(appearance, title).grid(row=row, column=0, sticky="w", padx=(0, 16), pady=6)
-        picker = ttk.Combobox(appearance, textvariable=variable, values=values, state="readonly", width=12, font=("Segoe UI", -14))
-        picker.grid(row=row, column=1, sticky="e", pady=6)
+    for index, (title, description, variable, values) in enumerate((
+        ("Theme", "Use your system appearance or choose a theme.", app.theme_choice, ("System", "Light", "Dark")),
+        ("Text size", "Scale text across the app and its dialogs.", app.text_size_choice, ("100%", "115%", "130%")),
+    )):
+        row = setting(appearance, index, title, description)
+        picker = ttk.Combobox(row, textvariable=variable, values=values, state="readonly", width=12, font=("Segoe UI", -14), style="Preference.TCombobox", justify="right")
+        picker.grid(row=0, column=1, sticky="e", padx=(4, 0))
         app.preference_combos.append(picker)
-    info = label(appearance, "System follows your Windows app theme. Appearance changes apply immediately and are saved for every project.", size=12, color=C["muted"], wraplength=500, justify="left")
-    info.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(12, 0))
-    appearance.bind("<Configure>", lambda event: info.configure(wraplength=max(250, event.width - 40)))
 
     startup = section(1, "Startup")
-    for row, (title, variable) in enumerate((("Reopen the last project at startup", app.reopen_last_project), ("Remember window size and position", app.remember_window)), 1):
-        check = ttk.Checkbutton(startup, text=title, variable=variable)
-        check.grid(row=row, column=0, columnspan=2, sticky="w", pady=5)
-        app.controls.append(check)
-    label(startup, "These options take effect the next time you open the app. Restored windows stay on an available screen.", size=12, color=C["muted"], wraplength=500, justify="left").grid(row=3, column=0, columnspan=2, sticky="w", pady=(10, 0))
+    for index, (title, description, variable) in enumerate((
+        ("Reopen last project", "Start with your last folder and its saved profile.", app.reopen_last_project),
+        ("Remember window", "Restore its size and position on an available screen.", app.remember_window),
+    )):
+        row = setting(startup, index, title, description)
+        switch = Switch(row, variable=variable, text=title)
+        switch.grid(row=0, column=1, sticky="e", padx=(4, 0))
+        app.controls.append(switch)
+        app.startup_switches.append(switch)
 
-    reset = section(2, "Reset controls")
-    for row, (title, description, action) in enumerate((("Reset appearance", "Restore System theme and 100% text size.", app.reset_appearance), ("Reset startup", "Restore the default startup preferences.", app.reset_startup)), 1):
-        label(reset, description, size=13, color=C["muted"], wraplength=330, justify="left").grid(row=row, column=0, sticky="w", padx=(0, 12), pady=8)
-        app.button(reset, title, action, style="Compact.TButton").grid(row=row, column=1, sticky="e", pady=8)
+    reset = section(2, "Reset preferences")
+    for index, (title, description, action) in enumerate((
+        ("Appearance", "Restore System theme and 100% text size.", app.reset_appearance),
+        ("Startup", "Restore the default startup preferences.", app.reset_startup),
+    )):
+        row = setting(reset, index, title, description)
+        app.button(row, "Reset", action, style="Compact.TButton").grid(row=0, column=1, sticky="e", padx=(4, 0))
     app.settings_project_summary = tk.StringVar(value="Open a project to reset its exclusions and limits.")
-    label(reset, textvariable=app.settings_project_summary, size=13, color=C["muted"], wraplength=330, justify="left").grid(row=3, column=0, sticky="w", padx=(0, 12), pady=8)
-    app.reset_project_button = app.button(reset, "Reset project defaults", app.reset_project_settings, style="Compact.TButton")
-    app.reset_project_button.grid(row=3, column=1, sticky="e", pady=8)
-    label(reset, "Resets do not delete source files or exports. Appearance and startup resets keep all project profiles.", size=12, color=C["muted"], wraplength=500, justify="left").grid(row=4, column=0, columnspan=2, sticky="w", pady=(12, 0))
+    row = setting(reset, 2, "Current project", variable=app.settings_project_summary)
+    app.reset_project_button = app.button(row, "Reset defaults…", app.reset_project_settings, style="Compact.TButton")
+    app.reset_project_button.grid(row=0, column=1, sticky="e", padx=(4, 0))
+    note = label(body, "Changes save automatically. Resets keep your source files, exports, and other project profiles.", size=12, color=C["muted"], justify="left", wraplength=560)
+    note.grid(row=6, column=0, sticky="ew", padx=3, pady=(14, 8))
+    note.bind("<Configure>", lambda event: note.configure(wraplength=max(200, event.width)))
     viewport.bind_wheel()

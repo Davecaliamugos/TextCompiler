@@ -9,6 +9,52 @@ from compiler_ui import CompilerApp
 
 
 class UiExportTests(unittest.TestCase):
+    def test_content_viewer_is_read_only_and_hides_skipped_and_changed_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory)
+            original = 'def greet():\n    return "hello"\n'
+            (source / "main.py").write_text(original, encoding="utf-8")
+            (source / ".env").write_text("MUST_NEVER_APPEAR", encoding="utf-8")
+            root = tk.Tk()
+            root.withdraw()
+            app = CompilerApp(root, settings_path=self.preferences_path)
+            try:
+                app.activate_project(source)
+                app.gitignore.set(False)
+                app.show_page(2)
+                self.wait_for_operation(root, app)
+                panel = app.preview_panel
+                def select(path):
+                    item = next(item for item, entry in panel.rows.items() if entry.path == path)
+                    panel.tree.selection_set(item)
+                    panel.selected()
+                    root.update()
+                    deadline = time.monotonic() + 10
+                    while getattr(app, "preview_content_pending", False) and time.monotonic() < deadline:
+                        root.update()
+                        time.sleep(.01)
+                select("main.py")
+                self.assertEqual(panel.viewer.text.get("1.0", "end-1c"), original)
+                self.assertEqual(str(panel.viewer.text.cget("state")), "disabled")
+                self.assertTrue(panel.viewer.text.tag_ranges("keyword"))
+                panel.viewer.text.insert("end", "accidental edit")
+                self.assertEqual((source / "main.py").read_text(), original)
+                self.assertEqual(panel.viewer.text.get("1.0", "end-1c"), original)
+                app.theme_choice.set("Dark")
+                app.text_size_choice.set("130%")
+                self.assertEqual(panel.viewer.text.get("1.0", "end-1c"), original)
+                select(".env")
+                self.assertEqual(panel.viewer.text.get("1.0", "end-1c"), "")
+                (source / "main.py").write_text('password = "sensitive-real-fixture-value"\n')
+                select("main.py")
+                self.assertEqual(panel.viewer.text.get("1.0", "end-1c"), "")
+                self.assertIn("credentials", panel.viewer.empty_detail.cget("text"))
+                app.folder_rules.add("another-exclusion")
+                self.assertIsNone(app.preview_signature)
+                self.assertEqual(panel.viewer.text.get("1.0", "end-1c"), "")
+            finally:
+                app.close()
+
     def setUp(self):
         self.preferences = tempfile.TemporaryDirectory()
         self.addCleanup(self.preferences.cleanup)

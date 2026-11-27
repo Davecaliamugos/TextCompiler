@@ -62,9 +62,13 @@ To include a file excluded by an optional default, set the relevant rule to **Ke
 
 The app scans when you open this screen. Search the tree or choose **All**, **Included**, or **Skipped**. Select a row to see its full relative path and inclusion reason.
 
-Preview shows file paths, decisions, reasons, sizes, and estimated export size. It does not display source contents or detected secret values. An excluded folder appears once; its contents are not scanned. Skipped folder counts refer to whole trees, rather than every file inside them.
+The left-hand explorer shows project folders and files. Search by path or exclusion reason, or filter **All**, **Included**, and **Skipped**. File-type icons make mixed-language projects easier to navigate. Drag the divider to resize the explorer and code viewer.
 
-Use **Refresh preview** after changing source files. Export always scans again, so counts can change if the project changes after preview.
+Select an included file to open a read-only code preview on the right, with line numbers, syntax colors for common languages, and horizontal/vertical scrolling. You can select and copy displayed text; typing does not change it or the source file. The header shows its filename and language; the footer shows the UTF-8 line-ending format, line count, and size. Skipped files and protected content are never opened in the viewer. The file is rechecked before display, including possible credentials and links.
+
+Content preview reads files up to 2 MiB and displays at most the first 128 KiB or 4,000 lines. A notice marks truncated previews. These display limits do not change export limits. An excluded folder appears once; its contents are not scanned. Skipped folder counts refer to whole trees, rather than every file inside them.
+
+Use **Refresh** after changing source files. Changing the project or exclusions clears the content viewer until you refresh. Export always scans again, so counts can change if the project changes after preview.
 
 ### 4. Export
 

@@ -73,7 +73,9 @@ Test app, shortcut, and user-data paths live under `build/installer-verify-*`. A
 | --- | --- |
 | `compile_codebase.py` | Exclusion decisions, preview scanning, secret checks, and text export. |
 | `compiler_ui.py`, `ui_layout.py`, `ui_components.py` | Desktop application, layout, and shared controls. |
+| `desktop_controls.py` | Rounded surfaces, keyboard-focusable navigation, and native switch controls. |
 | `preview_controller.py`, `preview_panel.py` | Background preview and searchable file tree. |
+| `preview_content.py`, `code_viewer.py` | Protected content reads, syntax colors, and the read-only code viewer. |
 | `project_profiles.py`, `project_picker.py` | Per-folder profiles and recent-project search. |
 | `app_settings.py`, `settings_controller.py`, `settings_page.py` | Validated preferences, persistence, and settings UI. |
 | `appearance.py`, `window_state.py`, `scrollable_page.py` | Themes, window restoration, and scrollable forms. |

@@ -5,18 +5,17 @@ from tkinter import ttk
 
 
 from appearance import COLORS, configure_theme
+from desktop_controls import RoundedPanel
 
 
 def label(parent, text="", *, size=14, bold=False, color=None, bg=None, **kwargs):
     background = bg or parent.cget("background")
-    return tk.Label(parent, text=text, font=("Segoe UI", -size, "bold" if bold else "normal"), fg=color or COLORS["text"], bg=background, anchor="w", **kwargs)
+    return tk.Label(parent, text=text, font=("Segoe UI", -size, "bold" if bold else "normal"), fg=color or COLORS["text"], bg=background, anchor=kwargs.pop("anchor", "w"), **kwargs)
 
 
 def card(parent, padding=20):
-    border = tk.Frame(parent, bg=COLORS["border"])
-    inner = tk.Frame(border, bg="white", padx=padding, pady=padding)
-    inner.pack(fill="both", expand=True, padx=1, pady=1)
-    return border, inner
+    panel = RoundedPanel(parent, padding=padding)
+    return panel, panel.inner
 
 
 class RuleList(ttk.Frame):

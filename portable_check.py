@@ -151,7 +151,22 @@ def run_self_test(app_class, report_path: Path) -> int:
             assert len(app.preview_panel.rows) == 1
             app.preview_panel.search.set("")
             app.preview_panel.filter.set("All")
-            report["checks"].append("Searchable metadata-only file preview with inclusion and skip reasons")
+            panel = app.preview_panel
+            item = next(item for item, entry in panel.rows.items() if entry.path == "src/module000.py")
+            panel.tree.selection_set(item)
+            panel.selected()
+            root.update()
+            deadline = time.monotonic() + 15
+            while getattr(app, "preview_content_pending", False) and time.monotonic() < deadline:
+                root.update()
+                time.sleep(.01)
+            assert "value = 0" in panel.viewer.text.get("1.0", "end"), "Included code did not open"
+            assert str(panel.viewer.text.cget("state")) == "disabled"
+            blocked = next(item for item, entry in panel.rows.items() if entry.path == ".env")
+            panel.tree.selection_set(blocked)
+            panel.selected()
+            assert panel.viewer.text.get("1.0", "end-1c") == "", "Skipped content must remain hidden"
+            report["checks"].append("Explorer and read-only code viewer open included files while keeping skipped content hidden")
             app.start_export()
             deadline = time.monotonic() + 30
             while app.busy and time.monotonic() < deadline:

@@ -1,6 +1,6 @@
 # Codebase Compiler — portable Windows edition
 
-**Built by Dave · Version 1.4.0**
+**Built by Dave · Version 1.5.0**
 
 Extract this folder, then double-click **Codebase Compiler.exe**. No installer or separate Python installation is required. The app was built for 64-bit Windows.
 
@@ -21,7 +21,7 @@ App-wide preferences and project profiles are stored together in the portable se
 
 Each project has its own profile: output path, exclusion choices, custom rules, Git ignore preference, and size limits. Choose a folder with Browse or use Recent projects to switch back. The recent-project dialog separates names from locations and supports search, arrow keys, Enter to open, and Escape to close. Projects are ordered by recent use. New projects start with recommended defaults. Profiles save automatically to `codebase-compiler.settings.json` beside the executable. Earlier saved settings migrate automatically into the last project's profile. Keep the app in a writable folder and move the JSON with the EXE to carry all profiles. Closing also saves pending changes. Existing output filenames are adjusted to avoid overwriting an earlier export.
 
-Preview is read-only and shows file paths, decisions, reasons, and sizes. It never displays source contents or detected secret values. Excluded folders appear once and are not traversed. Preview and export use the same checks; export scans again because files may have changed since preview. The estimated export size includes the text separators, header, and footer. Included counts and size can change if source files change before export.
+Preview has a searchable explorer on the left and a read-only code viewer on the right. Select an included file to see its code with line numbers and syntax colors. Skipped content remains hidden. Files are checked again before display, including credential and link checks. Content preview reads files up to 2 MiB and displays at most 128 KiB or 4,000 lines, with a truncation notice; export limits are independent. Excluded folders appear once and are not traversed. Export scans again because files may have changed since preview. The estimated export size includes separators, header, and footer.
 
 Close older app versions before using this update so they cannot overwrite the shared settings file with older preferences.
 

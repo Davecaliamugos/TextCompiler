@@ -127,7 +127,7 @@ class CompilerApp(ModernLayout, PreviewController, ProjectProfiles, SettingsCont
         if getattr(self, "brand_image", None):
             tk.Label(frame, image=self.brand_image, bg="white", bd=0).pack(anchor="w", pady=(0, 14))
         label(frame, APP_NAME, size=23, bold=True).pack(anchor="w")
-        label(frame, f"Version {VERSION}  ·  Portable Windows app", size=12, color=COLORS["muted"]).pack(anchor="w", pady=(5, 20))
+        label(frame, f"Version {VERSION}  ·  Windows desktop app", size=12, color=COLORS["muted"]).pack(anchor="w", pady=(5, 20))
         label(frame, BUILDER_CREDIT, size=19, bold=True, color=COLORS["accent"]).pack(anchor="w")
         label(frame, "Combine your codebase into one readable text file, with configurable exclusions and local processing.", size=14, color=COLORS["muted"], wraplength=350, justify="left").pack(anchor="w", pady=(12, 22))
         ttk.Button(frame, text="Close", command=dialog.destroy).pack(anchor="e")
@@ -245,10 +245,13 @@ class CompilerApp(ModernLayout, PreviewController, ProjectProfiles, SettingsCont
             button.configure(state="normal" if not busy and self.last_output else "disabled")
         self.compile_button.configure(text=("Scanning…" if self.job_kind == "preview" else "Exporting…") if busy else "Export text file")
         if busy:
+            if self.job_kind == "preview":
+                self.preview_progress.pack(side="left", padx=(8, 0))
             (self.preview_progress if self.job_kind == "preview" else self.progress_bar).start(12)
         else:
             self.progress_bar.stop()
             self.preview_progress.stop()
+            self.preview_progress.pack_forget()
             self.back_button.configure(state="disabled" if self.current_page == 0 else "normal")
             self.refresh_summary()
 
@@ -318,6 +321,8 @@ class CompilerApp(ModernLayout, PreviewController, ProjectProfiles, SettingsCont
                     self.preview_finished(*value)
                 elif kind == "preview_error":
                     self.preview_failed(value)
+                elif kind == "preview_content":
+                    self.preview_content_finished(*value)
         except queue.Empty:
             pass
         self.poll_id = self.root.after(100, self.poll)

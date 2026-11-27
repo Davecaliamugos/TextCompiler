@@ -85,7 +85,7 @@ class ProjectPicker(ttk.Frame):
         detail = label(dialog, textvariable=self.detail, size=12, color=C["muted"], justify="left", height=2)
         detail.grid(row=3, column=0, sticky="ew", padx=22, pady=(10, 8))
         detail.bind("<Configure>", lambda event: detail.configure(wraplength=max(300, event.width)))
-        footer = tk.Frame(dialog, bg="#f8fafc", padx=22, pady=14)
+        footer = tk.Frame(dialog, bg=C["header"], padx=22, pady=14)
         footer.grid(row=4, column=0, sticky="ew")
         self.count = tk.StringVar()
         label(footer, textvariable=self.count, size=12, color=C["muted"]).pack(side="left")

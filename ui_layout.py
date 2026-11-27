@@ -1,17 +1,18 @@
-"""Three-screen layout for the compiler desktop interface."""
+"""Restrained desktop workspace with grouped controls and a persistent sidebar."""
 
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk
 
 from compile_codebase import DEFAULT_FILE_RULES, DEFAULT_FOLDER_RULES
-from app_info import APP_NAME, AUTHOR, BUILDER_CREDIT
+from app_info import APP_NAME, AUTHOR, BUILDER_CREDIT, VERSION
 from ui_components import COLORS as C, RuleList, card, configure_theme, label
 from preview_panel import PreviewPanel
 from project_picker import ProjectPicker
 from scrollable_page import ScrollablePage
 from settings_page import build_settings
 from window_state import configure_window
+from desktop_controls import NavigationItem
 
 
 class ModernLayout:
@@ -23,44 +24,49 @@ class ModernLayout:
         configure_theme(root)
         root.columnconfigure(1, weight=1)
         root.rowconfigure(0, weight=1)
-        sidebar = tk.Frame(root, bg=C["sidebar"], width=200, padx=16, pady=24, highlightthickness=0)
+        sidebar = tk.Frame(root, bg=C["sidebar"], width=228, padx=12, pady=22, highlightthickness=0)
         sidebar.grid(row=0, column=0, sticky="ns")
         sidebar.grid_propagate(False)
         sidebar.columnconfigure(0, weight=1)
         sidebar.rowconfigure(3, weight=1)
         brand = tk.Frame(sidebar, bg=C["sidebar"])
-        brand.grid(row=0, column=0, sticky="ew", padx=6, pady=(0, 28))
+        brand.grid(row=0, column=0, sticky="ew", padx=10, pady=(0, 30))
         if getattr(self, "brand_image", None):
             tk.Label(brand, image=self.brand_image, bg=C["sidebar"], bd=0).pack(side="left", padx=(0, 10))
         else:
             label(brand, "{ }", size=20, bold=True, color=C["accent"]).pack(side="left", padx=(0, 10))
-        label(brand, "Codebase\nCompiler", size=15, bold=True, justify="left").pack(side="left")
+        brand_text = tk.Frame(brand, bg=C["sidebar"])
+        brand_text.pack(side="left")
+        label(brand_text, "Codebase Compiler", size=13, bold=True).pack(anchor="w")
+        label(brand_text, "Desktop workspace", size=11, color=C["muted"]).pack(anchor="w", pady=(4, 0))
+        label(sidebar, "WORKSPACE", size=10, color=C["muted"]).grid(row=1, column=0, sticky="w", padx=13, pady=(0, 8))
         nav = tk.Frame(sidebar, bg=C["sidebar"])
-        nav.grid(row=1, column=0, sticky="ew")
+        nav.grid(row=2, column=0, sticky="ew")
         self.nav_buttons = []
-        for index, name in enumerate(("Project", "Exclusions", "File preview", "Export")):
-            button = tk.Button(nav, text=name, command=lambda page=index: self.show_page(page), font=("Segoe UI", -14), anchor="w", padx=14, pady=11, relief="flat", bd=0, bg=C["sidebar"], fg=C["sidebar_text"], activebackground=C["sidebar_selected"], activeforeground=C["accent"], cursor="hand2", highlightthickness=1, highlightbackground=C["sidebar"], highlightcolor=C["accent"])
+        for index, (name, icon) in enumerate((("Project", "folder"), ("Exclusions", "filter"), ("File preview", "preview"), ("Export", "export"))):
+            button = NavigationItem(nav, name, lambda page=index: self.show_page(page), icon, shortcut=f"Alt {index + 1}")
             button.pack(fill="x", pady=2)
             self.nav_buttons.append(button)
-        self.settings_button = tk.Button(sidebar, text="Settings", command=lambda: self.show_page(4), font=("Segoe UI", -14), anchor="w", padx=14, pady=11, relief="flat", bd=0, bg=C["sidebar"], fg=C["sidebar_text"], activebackground=C["sidebar_selected"], activeforeground=C["accent"], cursor="hand2", highlightthickness=1, highlightbackground=C["sidebar"], highlightcolor=C["accent"])
-        self.settings_button.grid(row=4, column=0, sticky="ew", pady=(0, 12))
+        tk.Frame(sidebar, bg=C["border"], height=1).grid(row=4, column=0, sticky="ew", padx=10, pady=(18, 12))
+        self.settings_button = NavigationItem(sidebar, "Settings", lambda: self.show_page(4), "settings")
+        self.settings_button.grid(row=5, column=0, sticky="ew", pady=(0, 2))
         self.controls.append(self.settings_button)
-        tk.Frame(sidebar, bg=C["border"], height=1).grid(row=5, column=0, sticky="ew", padx=8, pady=(0, 14))
-        label(sidebar, "Local processing", size=12, color=C["muted"]).grid(row=6, column=0, sticky="w", padx=8)
+        about = NavigationItem(sidebar, "About", self.show_about, "about")
+        about.grid(row=6, column=0, sticky="ew")
         self.builder_credit = label(sidebar, BUILDER_CREDIT, size=12, color=C["sidebar_text"])
-        self.builder_credit.grid(row=7, column=0, sticky="w", padx=8, pady=(8, 0))
-        about = tk.Button(sidebar, text="About", command=self.show_about, font=("Segoe UI", -13), relief="flat", bd=0, bg=C["sidebar"], fg=C["accent"], activebackground=C["sidebar_selected"], activeforeground=C["accent"], anchor="w", cursor="hand2", padx=0, pady=6, highlightthickness=1, highlightbackground=C["sidebar"], highlightcolor=C["accent"])
-        about.grid(row=8, column=0, sticky="w", padx=7, pady=(2, 0))
+        self.builder_credit.grid(row=7, column=0, sticky="w", padx=13, pady=(22, 0))
+        label(sidebar, f"v{VERSION}  ·  Local processing", size=10, color=C["muted"]).grid(row=8, column=0, sticky="w", padx=13, pady=(5, 0))
+        tk.Frame(root, bg=C["border"], width=1).grid(row=0, column=0, sticky="nse")
 
-        main = tk.Frame(root, bg=C["bg"], padx=32, pady=28)
+        main = tk.Frame(root, bg=C["bg"], padx=28, pady=24)
         main.grid(row=0, column=1, sticky="nsew")
         main.columnconfigure(0, weight=1)
         main.rowconfigure(3, weight=1)
         self.page_title = tk.StringVar()
         self.page_description = tk.StringVar()
-        label(main, textvariable=self.page_title, size=24, bold=True).grid(row=1, column=0, sticky="w", pady=(0, 6))
-        self.description_label = label(main, textvariable=self.page_description, size=14, color=C["muted"], justify="left")
-        self.description_label.grid(row=2, column=0, sticky="ew", pady=(0, 24))
+        label(main, textvariable=self.page_title, size=22, bold=True).grid(row=1, column=0, sticky="w", pady=(0, 6))
+        self.description_label = label(main, textvariable=self.page_description, size=13, color=C["muted"], justify="left")
+        self.description_label.grid(row=2, column=0, sticky="ew", pady=(0, 20))
         self.page_host = tk.Frame(main, bg=C["bg"])
         self.page_host.grid(row=3, column=0, sticky="nsew")
         self.page_host.columnconfigure(0, weight=1)
@@ -86,8 +92,9 @@ class ModernLayout:
         self.next_button.pack(side="right")
         self.compile_button = ttk.Button(row, text="Export text file", style="Accent.TButton", command=self.start_export)
         self.controls.extend((self.back_button, self.next_button, self.compile_button))
-        self.status_label = label(footer, textvariable=self.status, size=12, color=C["muted"], justify="left")
-        self.status_label.pack(fill="x", pady=(6, 0))
+        self.status_label = label(row, textvariable=self.status, size=11, color=C["muted"], justify="left")
+        self.status_label.pack(side="left", fill="x", expand=True, padx=14)
+        self.status_label.bind("<Configure>", lambda event: self.status_label.configure(wraplength=max(120, event.width)))
         self.source.trace_add("write", lambda *_: self.refresh_summary())
         self.output.trace_add("write", lambda *_: self.refresh_summary())
         root.bind("<Control-o>", lambda event: self.shortcut(self.browse_source))
@@ -108,7 +115,7 @@ class ModernLayout:
         border, form = card(page, padding=24)
         border.grid(row=0, column=0, sticky="ew")
         form.columnconfigure(0, weight=1)
-        label(form, "Project folder", size=16, bold=True).grid(row=0, column=0, sticky="w")
+        label(form, "Project folder", size=14, bold=True).grid(row=0, column=0, sticky="w")
         self.profile_picker = ProjectPicker(form, textvariable=self.profile_choice, command=self.select_saved_project)
         self.profile_picker.grid(row=0, column=1, sticky="e", pady=(0, 4))
         label(form, "Choose the root folder of the codebase.", size=13, color=C["muted"]).grid(row=1, column=0, columnspan=2, sticky="w", pady=(4, 14))
@@ -119,7 +126,7 @@ class ModernLayout:
         self.source_hint_label = label(form, textvariable=self.source_hint, size=12, color=C["muted"], justify="left")
         self.source_hint_label.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(8, 0))
         tk.Frame(form, bg=C["border"], height=1).grid(row=4, column=0, columnspan=2, sticky="ew", pady=24)
-        label(form, "Export file", size=16, bold=True).grid(row=5, column=0, columnspan=2, sticky="w")
+        label(form, "Export file", size=14, bold=True).grid(row=5, column=0, columnspan=2, sticky="w")
         label(form, "Save the combined source files as a single text file.", size=13, color=C["muted"]).grid(row=6, column=0, columnspan=2, sticky="w", pady=(6, 14))
         self.output_entry = ttk.Entry(form, textvariable=self.output, font=("Consolas", -13))
         self.output_entry.grid(row=7, column=0, sticky="ew", padx=(0, 10))
@@ -164,20 +171,16 @@ class ModernLayout:
         self.button(options, "Size limits", self.open_limits).pack(side="right", padx=8)
 
     def build_preview(self, page):
-        page.rowconfigure(1, weight=1)
-        toolbar = tk.Frame(page, bg=C["bg"])
-        toolbar.grid(row=0, column=0, sticky="ew", pady=(0, 12))
-        self.button(toolbar, "Refresh preview", self.start_preview, style="Compact.TButton").pack(side="left")
-        label(toolbar, textvariable=self.project_name, size=12, bold=True, color=C["muted"]).pack(side="left", padx=12)
-        self.preview_progress = ttk.Progressbar(toolbar, mode="indeterminate", length=140)
-        self.preview_progress.pack(side="right")
-        border, inner = card(page, padding=14)
-        border.grid(row=1, column=0, sticky="nsew")
-        self.preview_panel = PreviewPanel(inner)
+        page.rowconfigure(0, weight=1)
+        border, inner = card(page, padding=10)
+        border.grid(row=0, column=0, sticky="nsew")
+        self.preview_panel = PreviewPanel(inner, on_open=self.open_preview_file)
         self.preview_panel.pack(fill="both", expand=True)
+        self.button(self.preview_panel.toolbar, "Refresh", self.start_preview, style="Compact.TButton").pack(side="left", padx=(8, 0))
+        self.preview_progress = ttk.Progressbar(self.preview_panel.toolbar, mode="indeterminate", length=60)
         self.preview_hint = tk.StringVar(value="Open this screen after choosing a project to scan its files.")
         self.preview_hint_label = label(page, textvariable=self.preview_hint, size=12, color=C["muted"], justify="left")
-        self.preview_hint_label.grid(row=2, column=0, sticky="ew", pady=(10, 0))
+        self.preview_hint_label.grid(row=1, column=0, sticky="ew", pady=(10, 0))
 
     def build_export(self, page):
         page.rowconfigure(0, weight=1)
@@ -197,16 +200,18 @@ class ModernLayout:
         self.output_label.grid(row=3, column=0, sticky="ew", pady=(8, 0))
         self.progress_bar = ttk.Progressbar(inner, mode="indeterminate")
         self.progress_bar.grid(row=4, column=0, sticky="ew", pady=(10, 0))
-        metrics = tk.Frame(page, bg=C["bg"])
-        metrics.grid(row=1, column=0, sticky="ew", pady=12)
+        metrics_border, metrics = card(page, padding=16)
+        metrics_border.grid(row=1, column=0, sticky="ew", pady=12)
         self.metrics = []
         for column, title in enumerate(("Files included", "Export size", "Skipped items")):
-            metrics.columnconfigure(column, weight=1, uniform="metrics")
-            border, inner = card(metrics, padding=12)
-            border.grid(row=0, column=column, sticky="ew", padx=(0, 10 if column < 2 else 0))
+            metrics.columnconfigure(column * 2, weight=1, uniform="metrics")
+            if column:
+                tk.Frame(metrics, bg=C["border"], width=1).grid(row=0, column=column * 2 - 1, sticky="ns", padx=18)
+            inner = tk.Frame(metrics, bg=C["surface"])
+            inner.grid(row=0, column=column * 2, sticky="ew")
             var = tk.StringVar(value="—")
             self.metrics.append(var)
-            label(inner, textvariable=var, size=23, bold=True).pack(anchor="w")
+            label(inner, textvariable=var, size=21, bold=True).pack(anchor="w")
             label(inner, title, size=12, color=C["muted"]).pack(anchor="w", pady=(4, 0))
         border, inner = card(page, padding=14)
         border.grid(row=2, column=0, sticky="nsew")
@@ -230,8 +235,6 @@ class ModernLayout:
     def resize_text(self, event):
         width = max(300, event.width - 60)
         self.description_label.configure(wraplength=width)
-        if hasattr(self, "status_label"):
-            self.status_label.configure(wraplength=width)
         if hasattr(self, "output_label"):
             self.output_label.configure(wraplength=max(250, width - 42))
             self.preview_hint_label.configure(wraplength=width)
@@ -286,8 +289,8 @@ class ModernLayout:
         self.page_title.set(titles[page])
         self.page_description.set(descriptions[page])
         for index, button in enumerate(self.nav_buttons):
-            button.configure(bg=C["sidebar_selected"] if index == page else C["sidebar"], fg=C["accent"] if index == page else C["sidebar_text"], font=("Segoe UI", -14, "bold" if index == page else "normal"))
-        self.settings_button.configure(bg=C["sidebar_selected"] if page == 4 else C["sidebar"], fg=C["accent"] if page == 4 else C["sidebar_text"], font=("Segoe UI", -14, "bold" if page == 4 else "normal"))
+            button.set_selected(index == page)
+        self.settings_button.set_selected(page == 4)
         self.back_button.configure(state="disabled" if page == 0 else "normal")
         self.compile_button.pack_forget()
         self.next_button.pack_forget()
