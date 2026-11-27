@@ -19,6 +19,7 @@ from preview_controller import PreviewController
 from project_profiles import ProjectProfiles
 from settings_controller import SettingsController
 from window_state import restore_position
+from folder_picker import FolderExclusionPicker, folder_rules_from_paths
 
 
 class CompilerApp(ModernLayout, PreviewController, ProjectProfiles, SettingsController):
@@ -148,22 +149,36 @@ class CompilerApp(ModernLayout, PreviewController, ProjectProfiles, SettingsCont
             self.output.set(selected)
 
     def add_folder(self):
+        if self.busy:
+            return
         source = Path(self.source.get().strip()).resolve()
         if not self.source.get().strip() or not source.is_dir():
             self.show_page(0)
             messagebox.showerror("Choose a project first", "Select a valid codebase folder on the Project screen first.", parent=self.root)
             return
-        selected = filedialog.askdirectory(parent=self.root, title="Choose a folder to exclude", initialdir=str(source), mustexist=True)
-        if selected:
-            try:
-                relative = Path(selected).resolve().relative_to(source)
-                if relative == Path("."):
-                    raise ValueError
-            except ValueError:
-                messagebox.showerror("Choose a project subfolder", "Choose a folder inside the selected codebase, below its root.", parent=self.root)
-                return
-            self.folder_rules.add(relative.as_posix())
-            self.exclusion_tabs.select(0)
+        existing = getattr(self, "folder_picker", None)
+        if existing is not None and existing.winfo_exists():
+            existing.lift()
+            return
+        self.folder_picker = FolderExclusionPicker(self.root, source, self.folder_rules.active_rules(), lambda paths: self.add_folder_paths(paths, source))
+
+    def add_folder_paths(self, paths, expected_source=None):
+        if self.busy:
+            return False
+        try:
+            source = Path(self.source.get().strip()).resolve(strict=True)
+            if expected_source is not None and source != expected_source:
+                raise ValueError("The selected project changed. Reopen the folder picker.")
+            rules = folder_rules_from_paths(source, paths)
+            if not rules:
+                return False
+        except (OSError, ValueError) as error:
+            messagebox.showerror("Check selected folders", str(error), parent=self.root)
+            return False
+        self.folder_rules.add_many(rules)
+        self.exclusion_tabs.select(0)
+        self.status.set(f"Added {len(rules)} folder exclusion{'s' if len(rules) != 1 else ''} to this project.")
+        return True
 
     def add_pattern(self):
         if not self.busy:

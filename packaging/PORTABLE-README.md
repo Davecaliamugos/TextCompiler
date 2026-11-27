@@ -1,11 +1,11 @@
 # Codebase Compiler — portable Windows edition
 
-**Built by Dave · Version 1.5.0**
+**Built by Dave · Version 1.5.1**
 
 Extract this folder, then double-click **Codebase Compiler.exe**. No installer or separate Python installation is required. The app was built for 64-bit Windows.
 
 1. **Project:** choose your source folder with Browse or reopen it with Recent projects. Choose a new `.txt` destination with Save as, then click Review exclusions. Fields show inline guidance for missing folders and existing output filenames.
-2. **Exclusions:** search the folder/file rules and click rows to switch between Skip and Keep. Add a folder or file rule as needed.
+2. **Exclusions:** search the folder/file rules and click rows to switch between Skip and Keep. Use **+ Folders…** to tick several project subfolders and add them together, or **+ File rule** for a custom pattern. SQL files are skipped by default; change `*.sql` to Keep if needed.
 3. **Preview:** the app scans automatically when you open this screen. Search the folder tree or filter Included / Skipped entries. Review each reason and the estimated output size. Refresh after editing files or changing rules.
 4. **Export:** click Export text file, then open the result or its folder.
 

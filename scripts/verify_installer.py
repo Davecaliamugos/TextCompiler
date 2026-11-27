@@ -37,7 +37,8 @@ def main():
     report = {"passed": False, "root": str(base), "checks": checks}
     try:
         first = compile_setup(compiler, payload, base / "v1", test_root=base)
-        upgraded_version = VERSION.rsplit(".", 1)[0] + ".1"
+        major_minor, patch = VERSION.rsplit(".", 1)
+        upgraded_version = major_minor + "." + str(int(patch) + 1)
         second = compile_setup(compiler, payload, base / "v2", version=upgraded_version, test_root=base)
         run([first, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/TASKS=desktopicon", f"/LOG={base / 'install.log'}"])
         installed = True

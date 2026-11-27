@@ -53,6 +53,10 @@ def run_self_test(app_class, report_path: Path) -> int:
             (source / "build").mkdir()
             (source / "build" / "include.py").write_text("BUILD_RULE_WAS_DISABLED", encoding="utf-8")
             (source / "notes.txt").write_text("TXT_RULE_WAS_DISABLED", encoding="utf-8")
+            (source / "schema.sql").write_text("CREATE TABLE SQL_RULE_WAS_SKIPPED (id INTEGER);\n", encoding="utf-8")
+            for name in ("scratch-one", "scratch-two"):
+                (source / name).mkdir()
+                (source / name / "hidden.py").write_text("MUST_STAY_EXCLUDED", encoding="utf-8")
             preferences = workspace / "preferences.json"
             destination = workspace / "export.txt"
             root = tk.Tk()
@@ -75,6 +79,20 @@ def run_self_test(app_class, report_path: Path) -> int:
             app.output.set(str(destination))
             app.gitignore.set(False)
             app.file_mb.set("2")
+            app.add_folder()
+            folders = app.folder_picker
+            deadline = time.monotonic() + 15
+            while folders.loading and time.monotonic() < deadline:
+                root.update()
+                time.sleep(.01)
+            assert not folders.loading
+            choices = [item for item, value in folders.paths.items() if value in ("scratch-one", "scratch-two")]
+            assert len(choices) == 2
+            folders.toggle_items(choices)
+            folders.apply()
+            assert {"scratch-one", "scratch-two"} <= set(app.folder_rules.active_rules())
+            assert "*.sql" in app.file_rules.active_rules()
+            report["checks"].append("Multi-folder exclusion picker adds one batch, with SQL excluded by default")
             app.folder_rules.add("private")
             for rules, name in ((app.folder_rules, "build"), (app.file_rules, "*.txt")):
                 item = next(item for item in rules.items if rules.tree.set(item, "rule") == name)
@@ -145,6 +163,7 @@ def run_self_test(app_class, report_path: Path) -> int:
             assert not app.busy and app.preview_panel.result is not None, "Preview did not finish"
             preview = app.preview_panel.result
             assert preview.included == 502
+            assert not next(entry for entry in preview.entries if entry.path == "schema.sql").included
             assert "sensitive-fixture-value" not in repr(preview)
             app.preview_panel.filter.set("Included")
             app.preview_panel.search.set("你好")
@@ -177,6 +196,7 @@ def run_self_test(app_class, report_path: Path) -> int:
             text = destination.read_text(encoding="utf-8")
             assert app.metrics[0].get() == "502", app.status.get()
             assert "MUST_STAY_EXCLUDED" not in text and "sensitive-fixture-value" not in text
+            assert "SQL_RULE_WAS_SKIPPED" not in text
             assert "TXT_RULE_WAS_DISABLED" in text and "BUILD_RULE_WAS_DISABLED" in text
             assert "你好.py" in text
             assert preview.estimated_bytes == destination.stat().st_size

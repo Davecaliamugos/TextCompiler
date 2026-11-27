@@ -36,7 +36,8 @@ Read the [step-by-step user guide](docs/USER-GUIDE.md) for installation, exclusi
 ## Features
 
 - **Mixed-language projects.** Combine readable UTF-8 source files, including files without extensions. Tested with a 502-file GUI export.
-- **Useful defaults.** Skip dependencies, generated files, `.txt` files, package manifests and lockfiles, binaries, and known sensitive files.
+- **Useful defaults.** Skip dependencies, generated files, `.txt` and `.sql` files, package manifests and lockfiles, binaries, and known sensitive files.
+- **Batch folder exclusions.** Tick multiple project folders in one picker, including nested folders, and add them together.
 - **Review before exporting.** Search the explorer, check inclusion decisions and sizes, and read included files in a split code viewer with line numbers and syntax colors. Skipped content stays hidden.
 - **Per-project profiles.** Remember exclusions, custom rules, output preferences, Git ignore handling, and limits for each folder.
 - **Personal appearance.** System, Light, or Dark theme; three text sizes; startup preferences; and separate reset controls.
@@ -44,7 +45,7 @@ Read the [step-by-step user guide](docs/USER-GUIDE.md) for installation, exclusi
 
 ## Exclusions and limits
 
-Default folder exclusions include `node_modules`, `packages`, `vendor`, virtual environments, build outputs, caches, and version-control directories. File defaults include `.txt`, `package.json`, common lockfiles, minified files, logs, archives, and media.
+Default folder exclusions include `node_modules`, `packages`, `vendor`, virtual environments, build outputs, caches, and version-control directories. File defaults include `.txt`, `.sql`, `package.json`, common lockfiles, minified files, logs, archives, and media.
 
 Environment files, private keys, credential files, known sensitive folders, detected secrets, symbolic links, and junctions remain excluded even if optional rules are disabled. Binary detection also stays enabled.
 

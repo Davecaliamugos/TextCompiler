@@ -1,4 +1,4 @@
-## Codebase Compiler 1.5.0
+## Codebase Compiler 1.5.1
 
 Built by Dave. Combine a codebase into one readable text file, with configurable exclusions, a file-list preview, and saved project profiles.
 
@@ -11,6 +11,8 @@ Both downloads target 64-bit Windows 10 / 11 and include Python. Git is optional
 
 ### In this release
 
+- Select several project folders in one exclusion picker, including nested folders, and add them together.
+- SQL files are excluded by default. Existing explicit SQL Keep choices remain saved.
 - Refined desktop design with layered charcoal and light themes, a compact sidebar, grouped settings, and native switch controls.
 - Split file preview with a searchable explorer, file-type icons, syntax colors, line numbers, and a read-only code viewer.
 - Content is rechecked before display; skipped and sensitive files stay hidden. Windows installer updates preserve settings and project profiles.

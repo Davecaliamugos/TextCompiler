@@ -66,18 +66,23 @@ class RuleList(ttk.Frame):
         self.update_count()
 
     def add(self, rule):
-        rule = rule.strip().replace("\\", "/").strip("/")
-        if not rule:
+        self.add_many([rule])
+
+    def add_many(self, rules):
+        rules = list(dict.fromkeys(rule.strip().replace("\\", "/").strip("/") for rule in rules))
+        rules = [rule for rule in rules if rule]
+        if not rules:
             return
         self.search.set("")
-        for item in self.items:
-            if self.tree.set(item, "rule").lower() == rule.lower():
+        known = {self.tree.set(item, "rule").lower(): item for item in self.items}
+        for rule in rules:
+            item = known.get(rule.lower())
+            if item is None:
+                item = self.tree.insert("", "end", values=("Skip", rule))
+                self.items.append(item)
+                known[rule.lower()] = item
+            else:
                 self.set_item(item, True)
-                self.tree.see(item)
-                self.update_count()
-                return
-        item = self.tree.insert("", "end", values=("Skip", rule))
-        self.items.append(item)
         self.tree.see(item)
         self.update_count()
 

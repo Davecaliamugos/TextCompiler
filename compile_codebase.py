@@ -33,7 +33,7 @@ SKIP_NAMES = {
     "id_ecdsa", "id_ed25519", ".ds_store", "thumbs.db",
 }
 SKIP_SUFFIXES = {
-    ".txt", ".env", ".pem", ".key", ".p12", ".pfx", ".jks", ".keystore",
+    ".txt", ".sql", ".env", ".pem", ".key", ".p12", ".pfx", ".jks", ".keystore",
     ".crt", ".cer", ".pub", ".log", ".map", ".pyc", ".pyo",
     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf",
     ".zip", ".gz", ".tar", ".7z", ".rar", ".exe", ".dll", ".so",

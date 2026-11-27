@@ -42,7 +42,11 @@ Switch between **Folders** and **Files & types**. Each optional rule has one of 
 
 Click a rule row or press Space to toggle it. Use search to narrow the list. **Skip shown** and **Keep shown** change only the rows visible in the current search.
 
-Use **+ Folder** to choose a subfolder. Use **+ File rule** to add patterns:
+Use **+ Folders…** to open the project-folder checklist. Expand folders and tick several selections, including folders at different levels, then click **Add folders** once. Ctrl/Shift selects a range of rows and Space ticks or unticks them. Selections stay checked while you expand or collapse other folders. **Clear** removes the pending selections; **Cancel** leaves your rules unchanged. Folders already skipped by existing rules are marked, and protected or linked folders cannot be selected.
+
+SQL files (`*.sql`, including uppercase `.SQL`) are skipped by default. Older saved profiles inherit this rule unless you previously chose **Keep** for it. To include SQL files, find `*.sql` in **Files & types** and change it to **Keep**; other protection checks still apply.
+
+Use **+ File rule** to add patterns:
 
 | Rule | Example effect |
 | --- | --- |

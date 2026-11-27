@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.1
+
+- Add several folder exclusions at once using a project-folder checklist. Tick nested folders or use Ctrl/Shift and Space to select a batch.
+- Browse project folders lazily, without opening their files or traversing linked or already-excluded folders.
+- Exclude `*.sql` by default in scans and exports. Existing profiles inherit the new default while retaining explicit Keep choices.
+
 ## 1.5.0
 
 ### Desktop redesign

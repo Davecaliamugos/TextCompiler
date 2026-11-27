@@ -77,6 +77,7 @@ Test app, shortcut, and user-data paths live under `build/installer-verify-*`. A
 | `preview_controller.py`, `preview_panel.py` | Background preview and searchable file tree. |
 | `preview_content.py`, `code_viewer.py` | Protected content reads, syntax colors, and the read-only code viewer. |
 | `project_profiles.py`, `project_picker.py` | Per-folder profiles and recent-project search. |
+| `folder_picker.py` | Lazy multi-folder checklist and batch folder validation. |
 | `app_settings.py`, `settings_controller.py`, `settings_page.py` | Validated preferences, persistence, and settings UI. |
 | `appearance.py`, `window_state.py`, `scrollable_page.py` | Themes, window restoration, and scrollable forms. |
 | `packaging/`, `build_*.py`, `scripts/` | Icons, Windows packaging, verification, and GitHub staging. |

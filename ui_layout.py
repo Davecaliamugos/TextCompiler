@@ -164,9 +164,9 @@ class ModernLayout:
         git = ttk.Checkbutton(options, text="Respect .gitignore", variable=self.gitignore)
         git.pack(side="left")
         self.controls.append(git)
-        self.add_exclusion_button = self.button(options, "+ Folder", self.choose_exclusion, style="Compact.TButton")
+        self.add_exclusion_button = self.button(options, "+ Folders…", self.choose_exclusion, style="Compact.TButton")
         self.add_exclusion_button.pack(side="left", padx=8)
-        tabs.bind("<<NotebookTabChanged>>", lambda event: self.add_exclusion_button.configure(text="+ Folder" if tabs.index("current") == 0 else "+ File rule"))
+        tabs.bind("<<NotebookTabChanged>>", lambda event: self.add_exclusion_button.configure(text="+ Folders…" if tabs.index("current") == 0 else "+ File rule"))
         self.button(options, "Restore defaults", self.restore_defaults).pack(side="right")
         self.button(options, "Size limits", self.open_limits).pack(side="right", padx=8)
 
